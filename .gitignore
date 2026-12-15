@@ -1,0 +1,44 @@
+# Python environments and caches
+.venv/
+__pycache__/
+.venv-mac/
+.pytest_cache/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+
+# big raw NASA logs (re-download from Kaggle: adchatakora/nasa-http-access-logs)
+Code/Data/*.tsv
+Code/Data/*.log
+archive/
+archive.zip
+
+# outputs of each run (kept locally, copied into Evidence/ when needed)
+Code/logs/
+Code/loadtest/results_*.csv
+
+# Terraform working files and state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# never commit AWS keys
+*credentials*.csv
+*accessKeys*.csv
+
+# not part of the public repo (personal files, drafts, reports with roll numbers, team raw folders)
+ADS_Lab_Experiments_TXT/
+ADS_Lab_Experiments_TXT.zip
+documents/
+Claude outputs/
+_claude_tmp/
+Planning/
+Abhijeet/
+Abhinab/
+Sukhman/
+/*.pdf
+/*.pptx
+/*.docx
+Diagrams/For_Team/

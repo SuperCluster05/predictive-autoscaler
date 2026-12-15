@@ -1,0 +1,62 @@
+# how our scripts reach AWS
+[aws]
+# the login profile from ~/.aws/config
+profile = "eigen"
+# Mumbai region
+region = "ap-south-1"
+# the Auto Scaling Group the scaler controls
+asg_name = "eigen-asg"
+# the load balancer whose traffic we read
+alb_name = "eigen-alb"
+
+# what one server can handle (measured with Locust on Oct 24)
+[capacity]
+# ~70% of the max, so users still get fast answers
+safe_rps_per_server = 24
+# the point where it was full (16 users -> 33.8 req/s)
+max_rps_per_server = 34
+# measured with measure_boot.py: ask -> healthy in the ALB
+boot_seconds = 78
+
+# how Locust replays the NASA log
+[replay]
+# NOTE: speed_up and traffic_multiplier are also used in Data/prepare_data.ipynb (makes loadtest/aug10_visitors.txt)
+# and speed_up in loadtest/run_replay.py (the 6 = 60 / speed_up). Change all three together.
+# 10 NASA minutes are played in 1 real minute
+speed_up = 10
+# send 5.5 requests for every 1 NASA request
+traffic_multiplier = 5.5
+# the main demo day
+day = "1995-08-10"
+# replay this slice of that day (NASA time)
+start = "06:00"
+end = "16:00"
+
+# how the forecast looks at traffic
+[forecast]
+# one window = 10 NASA minutes (= 1 real minute at speed_up 10)
+window_minutes = 10
+# look back at the last 6 windows (1 NASA hour)
+history_windows = 6
+# predict 3 windows ahead: 78 s boot + ~2 min CloudWatch delay = ~3.5 real min
+lookahead_windows = 3
+
+# how the controller loop behaves
+[controller]
+# true = only print what it would do; false = really change the ASG
+dry_run = false
+# only remove servers after this many "fewer" decisions in a row
+scale_down_after = 3
+# one loop per real minute (CloudWatch gives one new number per minute)
+loop_seconds = 60
+
+# cost control (FinOps safety gate)
+[cost]
+# HARD CAP: most servers the gate will ever allow (the dashboard can set a lower limit in config/max_servers.txt, read every loop)
+# keep this the SAME as max_size in infra/06_Auto_Scaling.tf (then the fallback alarm can't go above it either)
+max_servers_allowed = 5
+# per server, per hour, MEASURED from the AWS bill of 26 Oct 2026 (Runs 3+4): EC2 t3.micro $0.0112 + public IPv4 $0.005 + disk ~$0.001 + t3 CPU credits ~$0.023 (busy servers run above the 10% baseline). List price without CPU credits was 0.0163
+price_per_server_hour = 0.040
+# fixed cost while the sandbox is up (no matter how many servers), MEASURED from the 26 Oct 2026 bill:
+# load balancer $0.0239/h + its 2 public IPs $0.010/h + load balancer usage (LCU) ~$0.008/h
+fixed_cost_per_hour = 0.042

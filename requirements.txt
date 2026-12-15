@@ -1,0 +1,20 @@
+# Python 3.11 or newer (config/loader.py uses the built-in tomllib)
+# Install: pip install -r requirements.txt
+
+# talk to AWS (scaler, read_traffic, controller)
+boto3==1.43.118
+# traffic replay and load tests
+locust==2.47.0
+# run the website locally (on AWS the servers install Flask + gunicorn themselves, see infra/user_data.sh)
+flask==3.1.3
+# data preparation notebook (Code/Data/prepare_data.ipynb)
+pandas==3.1.0
+ipykernel==7.4.0
+# forecasting model (Code/Actuator/s2_decide.py loads Code/model/xgb_forecast_ahead3.json)
+xgboost==3.4.1
+# XGBRegressor (used in Code/Actuator/s2_decide.py) needs scikit-learn
+scikit-learn==1.9.1
+# dashboard (Code/dashboard/app.py)
+streamlit==1.66.1
+# dashboard charts (Code/dashboard/frontend/components/charts.py)
+plotly==7.1.0
