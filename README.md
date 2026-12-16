@@ -2,6 +2,14 @@
 
 A small system on AWS that watches website traffic, forecasts it 3 minutes ahead with an XGBoost model (30 minutes of the replayed traffic), and changes the number of servers before the traffic arrives, without going over a cost limit. A fallback alarm on AWS takes over if our controller is slow or stops.
 
+> **About this fork.** This is a team project (Team Eigen-Scalers, M.Tech CSE, TIET), forked from [whiteblaze1/Predictive_Auto_Scaler](https://github.com/whiteblaze1/Predictive_Auto_Scaler). Credits for each member are in [Section 12](#12-team-and-credits).
+>
+> **My part (Abhijeet Singh): the XGBoost forecasting engine.**
+> - Built the training notebook [`Code/model/XGBOOST_REGRESSOR.ipynb`](Code/model/XGBOOST_REGRESSOR.ipynb): NASA-HTTP per-minute traffic grouped into 10-minute windows, 16 features from the last 6 windows, trained on July 1995 and tested on unseen August 1995.
+> - Compared it fairly with simpler methods on the August test set (3 windows ahead): **MAE 71.55** vs 97.90 for a straight-line trend (**27% lower**) and 73.81 for a 6-window moving average (3% lower).
+> - Exported the models (`xgb_forecast_ahead3.json`, `xgb_forecast_ahead4.json`) that the controller loads through `forecast()` in [`Code/Actuator/s2_decide.py`](Code/Actuator/s2_decide.py).
+> - The gain over the moving average is small; Section 3 explains why the system stays safe anyway (immediate scale-up, cost cap, fallback alarm).
+
 ![Architecture](docs/architecture.png)
 
 **Highlights**
