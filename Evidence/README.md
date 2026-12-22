@@ -1,6 +1,6 @@
 # Evidence
 
-One folder of proof per AWS run.
+Logs and results from every run we did on AWS, so the numbers in the main README can be checked.
 
 | Run | Date (2026) | Notes |
 |---|---|---|

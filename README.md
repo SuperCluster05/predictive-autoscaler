@@ -4,15 +4,16 @@ A small system on AWS that watches website traffic, forecasts it 3 minutes ahead
 
 ![Architecture](docs/architecture.png)
 
-**Highlights**
+**What is in it**
 
-- Real AWS, not a simulation: Application Load Balancer, Auto Scaling group of EC2 servers, CloudWatch, SNS and Budgets, all built and destroyed with Terraform.
-- Python controller (Boto3) that reads traffic, forecasts, applies a cost cap and scales, once a minute.
-- Best run (Run 6): 184,959 requests, 0 failures, servers 1 up to 4 and back to 1; about 32% fewer server-minutes than keeping the peak number of servers on all the time.
-- Safety in layers: forecast never below current need, cost cap, Auto Scaling group maximum, an independent CloudWatch fallback alarm and a $5 budget alert.
-- Streamlit dashboard with 73 pytest tests.
+Everything runs on real AWS (an Application Load Balancer, an Auto Scaling group of EC2 servers, CloudWatch, SNS and Budgets), and the whole setup is made and deleted with Terraform so nothing keeps charging after a run.
 
-Full project report (62 pages: requirements, design diagrams, estimation, schedule, earned value, risks, test cases): [docs/SPM_Report_Predictive_Auto-Scaler.pdf](docs/SPM_Report_Predictive_Auto-Scaler.pdf)
+- A Python controller (Boto3) that reads the traffic every minute, forecasts it, checks the cost cap and then scales.
+- In our best run (Run 6) it handled 184,959 requests with 0 failures and went from 1 server up to 4 and back to 1, using about 32% fewer server-minutes than keeping 4 servers on the whole time.
+- Safety does not depend on the forecast alone: the server count never goes below what the current traffic needs, there is a cap of 5 servers, and a separate CloudWatch alarm (plus a $5 budget alert) works even if our controller stops.
+- A Streamlit dashboard to watch it, with 73 pytest tests.
+
+The full project report is in [docs/SPM_Report_Predictive_Auto-Scaler.pdf](docs/SPM_Report_Predictive_Auto-Scaler.pdf) (62 pages, with the requirements, diagrams, estimation, schedule, earned value, risks and test cases).
 
 It is an experimental prototype, not a production system. It was built as the project for PCS111 Software Project Management (M.Tech CSE). The traffic is not real: we replay one day of the public NASA web server log (10 Aug 1995) against a test website we deploy ourselves.
 
@@ -187,11 +188,11 @@ Type `yes` when asked. Then check in the AWS console that no servers, load balan
 
 Team Eigen-Scalers, M.Tech CSE, Thapar Institute of Engineering and Technology (PCS111 Software Project Management, 2026).
 
-| Member | Main work |
-|---|---|
-| Abhishek Khosla | Architecture, Terraform sandbox (network, load balancer, Auto Scaling group, fallback alarm, budget), controller loop and Boto3 scaler, cost gate, data preparation, Flask test site, Locust replay, integration and all AWS test runs, documentation |
-| Abhijeet Singh | XGBoost forecasting model and training notebook |
-| Sukhman Singh | Forecasting model work with Abhijeet |
-| Abhinav Kumar | Streamlit dashboard and its pytest tests |
+| Member | GitHub | Main work |
+|---|---|---|
+| Abhishek Khosla | [@whiteblaze1](https://github.com/whiteblaze1) | Architecture, Terraform sandbox (network, load balancer, Auto Scaling group, fallback alarm, budget), controller loop and Boto3 scaler, cost gate, data preparation, Flask test site, Locust replay, integration and all AWS test runs, documentation |
+| Abhijeet Singh | [@SuperCluster05](https://github.com/SuperCluster05) | XGBoost forecasting model and training notebook |
+| Sukhman Singh | | Forecasting model work with Abhijeet |
+| Abhinav Kumar | | Streamlit dashboard and its pytest tests |
 
 Traffic data: NASA-HTTP web server logs, July and August 1995, from the Internet Traffic Archive (https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html), also on Kaggle as `adchatakora/nasa-http-access-logs`. The raw logs are not in this repository because of their size; the per-minute counts made from them are in `Code/Data`.
