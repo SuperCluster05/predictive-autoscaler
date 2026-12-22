@@ -191,7 +191,7 @@ Team Eigen-Scalers, M.Tech CSE, Thapar Institute of Engineering and Technology (
 | Member | GitHub | Main work |
 |---|---|---|
 | Abhishek Khosla | [@whiteblaze1](https://github.com/whiteblaze1) | Architecture, Terraform sandbox (network, load balancer, Auto Scaling group, fallback alarm, budget), controller loop and Boto3 scaler, cost gate, data preparation, Flask test site, Locust replay, integration and all AWS test runs, documentation |
-| Abhijeet Singh | [@SuperCluster05](https://github.com/SuperCluster05) | XGBoost forecasting model and training notebook |
+| Abhijeet Singh | [@SuperCluster05](https://github.com/SuperCluster05) | XGBoost forecasting model and training notebook: 16 features from the last 6 traffic windows, trained models for 3 and 4 windows ahead, and the comparison with simpler methods ([details and results](Code/model/README.md)) |
 | Sukhman Singh | | Forecasting model work with Abhijeet |
 | Abhinav Kumar | | Streamlit dashboard and its pytest tests |
 
